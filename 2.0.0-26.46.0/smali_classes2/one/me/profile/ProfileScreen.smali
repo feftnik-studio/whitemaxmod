@@ -3240,6 +3240,14 @@
 .method public final onViewCreated(Landroid/view/View;)V
     .locals 10
 
+    # JustMax: load Firebase badge for profile ID
+    invoke-virtual {p0}, Lone/me/profile/ProfileScreen;->H1()Lhzg;
+    move-result-object v0
+    iget-object v0, v0, Lhzg;->n1:Lvmg;
+    invoke-virtual {v0}, Lvmg;->q()J
+    move-result-wide v1
+    invoke-static {p1, v1, v2}, Lone/me/mods/BadgeUi;->attachProfileBadge(Landroid/view/View;J)V
+
     invoke-virtual {p0}, Lone/me/profile/ProfileScreen;->H1()Lhzg;
 
     move-result-object v0
