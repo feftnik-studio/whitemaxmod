@@ -69,3 +69,5 @@ jobs:
           name: JustMax-1.0-signed
           path: JustMax-1.0.apk
           if-no-files-found: error
+
+# Rebuild trigger: latest profile ID and Firebase badge integration.
