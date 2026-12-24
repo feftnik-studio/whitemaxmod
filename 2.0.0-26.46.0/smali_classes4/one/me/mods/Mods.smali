@@ -70,7 +70,7 @@
 
 .field public static final MOD_SETTINGS_SECTION_ID:I = 0x774d
 
-.field public static final MOD_VERSION:Ljava/lang/String; = "2.0.0"
+.field public static final MOD_VERSION:Ljava/lang/String; = "1.0"
 
 .field private static final PANIC_BUTTON_ITEM_ID:J = 0x407L
 
