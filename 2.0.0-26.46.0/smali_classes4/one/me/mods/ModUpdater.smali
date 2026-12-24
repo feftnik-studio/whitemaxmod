@@ -13,11 +13,11 @@
 
 
 # static fields
-.field private static final API_LATEST:Ljava/lang/String; = "https://api.github.com/repos/JustMax-Mod/justmaxmod/releases/latest"
+.field private static final API_LATEST:Ljava/lang/String; = "https://justmaxversion-default-rtdb.europe-west1.firebasedatabase.app/.json"
 
-.field private static final DIRECT_APK_URL:Ljava/lang/String; = "https://github.com/JustMax-Mod/justmaxmod/releases/latest/download/justmax.apk"
+.field private static final DIRECT_APK_URL:Ljava/lang/String; = "https://justmaxversion-default-rtdb.europe-west1.firebasedatabase.app/downloadversion.json"
 
-.field private static final DIRECT_LATEST_URL:Ljava/lang/String; = "https://github.com/JustMax-Mod/justmaxmod/releases/latest"
+.field private static final DIRECT_LATEST_URL:Ljava/lang/String; = "https://justmaxversion-default-rtdb.europe-west1.firebasedatabase.app/"
 
 .field private static final sDownloading:Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -847,205 +847,48 @@
 .end method
 
 .method public static fetchLatestRelease()Lone/me/mods/ModUpdater$ReleaseInfo;
-    .registers 14
+    .registers 6
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
 
-    .line 153
-    const-string v0, "justmax.apk"
+    const-string v0, "https://justmaxversion-default-rtdb.europe-west1.firebasedatabase.app/.json"
 
-    const-string v1, "https://github.com/JustMax-Mod/justmaxmod/releases/latest/download/justmax.apk"
+    invoke-static {v0}, Lone/me/mods/ModUpdater;->httpGetText(Ljava/lang/String;)Ljava/lang/String;
 
-    const-string v2, ""
+    move-result-object v0
 
-    :try_start_6
-    const-string v3, "https://api.github.com/repos/JustMax-Mod/justmaxmod/releases/latest"
+    new-instance v1, Lorg/json/JSONObject;
 
-    invoke-static {v3}, Lone/me/mods/ModUpdater;->httpGetText(Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {v1, v0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    move-result-object v3
+    const-string v2, "version"
 
-    .line 154
-    new-instance v4, Lorg/json/JSONObject;
+    const-string v3, ""
 
-    invoke-direct {v4, v3}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+    invoke-virtual {v1, v2, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    .line 155
-    const-string v3, "tag_name"
+    move-result-object v2
 
-    invoke-virtual {v4, v3, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    const-string v3, "downloadversion"
 
-    move-result-object v3
+    const-string v4, ""
 
-    invoke-static {v3}, Lone/me/mods/ModUpdater;->cleanTag(Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {v1, v3, v4}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 156
-    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+    const-string v4, ""
 
-    move-result v5
-    :try_end_1f
-    .catch Ljava/lang/Exception; {:try_start_6 .. :try_end_1f} :catch_7d
+    const/4 v0, 0x0
 
-    const-string v6, "name"
+    new-instance v5, Lone/me/mods/ModUpdater$ReleaseInfo;
 
-    if-eqz v5, :cond_2b
+    invoke-direct {v5, v2, v3, v4, v0}, Lone/me/mods/ModUpdater$ReleaseInfo;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    :try_start_23
-    invoke-virtual {v4, v6, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-static {v3}, Lone/me/mods/ModUpdater;->cleanTag(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v3
-
-    .line 157
-    :cond_2b
-    const-string v5, "body"
-
-    invoke-virtual {v4, v5, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v5
-
-    .line 158
-    nop
-
-    .line 159
-    const-string v7, "assets"
-
-    invoke-virtual {v4, v7}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
-
-    move-result-object v4
-
-    .line 160
-    const/4 v7, 0x0
-
-    if-eqz v4, :cond_6f
-
-    .line 161
-    move-object v9, v2
-
-    move v8, v7
-
-    :goto_3d
-    invoke-virtual {v4}, Lorg/json/JSONArray;->length()I
-
-    move-result v10
-
-    if-ge v8, v10, :cond_70
-
-    .line 162
-    invoke-virtual {v4, v8}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
-
-    move-result-object v10
-
-    .line 163
-    invoke-virtual {v10, v6, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v11
-
-    .line 164
-    invoke-virtual {v0, v11}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v12
-
-    if-nez v12, :cond_5f
-
-    sget-object v12, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
-
-    invoke-virtual {v11, v12}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
-
-    move-result-object v12
-
-    const-string v13, ".apk"
-
-    invoke-virtual {v12, v13}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v12
-
-    if-eqz v12, :cond_6c
-
-    .line 165
-    :cond_5f
-    const-string v9, "browser_download_url"
-
-    invoke-virtual {v10, v9, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v9
-
-    .line 166
-    invoke-virtual {v0, v11}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
-
-    move-result v10
-
-    if-eqz v10, :cond_6c
-
-    goto :goto_70
-
-    .line 161
-    :cond_6c
-    add-int/lit8 v8, v8, 0x1
-
-    goto :goto_3d
-
-    .line 160
-    :cond_6f
-    move-object v9, v2
-
-    .line 170
-    :cond_70
-    :goto_70
-    invoke-virtual {v9}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_77
-
-    move-object v9, v1
-
-    .line 171
-    :cond_77
-    new-instance v0, Lone/me/mods/ModUpdater$ReleaseInfo;
-
-    invoke-direct {v0, v3, v9, v5, v7}, Lone/me/mods/ModUpdater$ReleaseInfo;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
-    :try_end_7c
-    .catch Ljava/lang/Exception; {:try_start_23 .. :try_end_7c} :catch_7d
-
-    return-object v0
-
-    .line 172
-    :catch_7d
-    move-exception v0
-
-    .line 174
-    invoke-static {}, Lone/me/mods/ModUpdater;->resolveLatestTagRedirect()Ljava/lang/String;
-
-    move-result-object v3
-
-    .line 175
-    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v4
-
-    if-nez v4, :cond_8f
-
-    .line 176
-    new-instance v0, Lone/me/mods/ModUpdater$ReleaseInfo;
-
-    const/4 v4, 0x1
-
-    invoke-direct {v0, v3, v1, v2, v4}, Lone/me/mods/ModUpdater$ReleaseInfo;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
-
-    return-object v0
-
-    .line 175
-    :cond_8f
-    throw v0
+    return-object v5
 .end method
 
 .method private static firstInt(Ljava/lang/String;)I
