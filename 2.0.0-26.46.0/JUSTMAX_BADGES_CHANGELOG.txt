@@ -1,0 +1,1 @@
+JustMax 1.0: Firebase profile badge lookup (friend/tester/developer), profile ID and local chat ID display. Firebase path: badges/{id}/role. Role values: friend, tester, developer. This file is a build trigger marker.
