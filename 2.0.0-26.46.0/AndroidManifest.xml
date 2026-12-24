@@ -126,7 +126,7 @@
         <service android:enabled="false" android:exported="false" android:name="androidx.appcompat.app.AppLocalesMetadataHolderService">
             <meta-data android:name="autoStoreLocales" android:value="false"/>
         </service>
-        <activity android:configChanges="locale|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|layoutDirection" android:exported="true" android:hardwareAccelerated="true" android:icon="@mipmap/ic_ny_launcher" android:label="@string/oneme_app_name" android:launchMode="singleTask" android:name="one.me.android.MainActivity" android:resizeableActivity="true" android:supportsPictureInPicture="true" android:taskAffinity="one.me.application" android:theme="@style/OneMe.Launch">
+        <activity android:configChanges="locale|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|layoutDirection" android:exported="true" android:hardwareAccelerated="true" android:icon="@mipmap/ic_ny_launcher" android:label="@string/oneme_app_name" android:launchMode="singleTask" android:name="one.me.android.MainActivity" android:resizeableActivity="true" android:supportsPictureInPicture="true" android:taskAffinity="com.justmax.app" android:theme="@style/OneMe.Launch">
             
             <intent-filter>
                 <action android:name="android.intent.action.SEND"/>
@@ -144,31 +144,31 @@
             </intent-filter>
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts"/>
         </activity>
-        <activity-alias android:enabled="true" android:exported="true" android:icon="@mipmap/wm_icon_blackwhite" android:roundIcon="@mipmap/wm_icon_blackwhite" android:label="@string/oneme_app_name" android:taskAffinity="one.me.application" android:name="com.justmax.app.JustMaxAliasDefault" android:targetActivity="one.me.android.MainActivity">
+        <activity-alias android:enabled="true" android:exported="true" android:icon="@mipmap/wm_icon_blackwhite" android:roundIcon="@mipmap/wm_icon_blackwhite" android:label="@string/oneme_app_name" android:taskAffinity="com.justmax.app" android:name="com.justmax.app.JustMaxAliasDefault" android:targetActivity="one.me.android.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/wm_icon_blackwhite" android:roundIcon="@mipmap/wm_icon_blackwhite" android:label="@string/oneme_app_name" android:taskAffinity="one.me.application" android:name="com.justmax.app.JustMaxAliasBlackwhite" android:targetActivity="one.me.android.MainActivity">
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/wm_icon_blackwhite" android:roundIcon="@mipmap/wm_icon_blackwhite" android:label="@string/oneme_app_name" android:taskAffinity="com.justmax.app" android:name="com.justmax.app.JustMaxAliasBlackwhite" android:targetActivity="one.me.android.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/wm_icon_newyear2" android:roundIcon="@mipmap/wm_icon_newyear2" android:label="@string/oneme_app_name" android:taskAffinity="one.me.application" android:name="com.justmax.app.WhiteMaxAliasNewyear2" android:targetActivity="one.me.android.MainActivity">
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/wm_icon_newyear2" android:roundIcon="@mipmap/wm_icon_newyear2" android:label="@string/oneme_app_name" android:taskAffinity="com.justmax.app" android:name="com.justmax.app.JustMaxAliasNewyear2" android:targetActivity="one.me.android.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/wm_icon_white" android:roundIcon="@mipmap/wm_icon_white" android:label="@string/oneme_app_name" android:taskAffinity="one.me.application" android:name="com.justmax.app.WhiteMaxAliasWhite" android:targetActivity="one.me.android.MainActivity">
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/wm_icon_white" android:roundIcon="@mipmap/wm_icon_white" android:label="@string/oneme_app_name" android:taskAffinity="com.justmax.app" android:name="com.justmax.app.JustMaxAliasWhite" android:targetActivity="one.me.android.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/wm_icon_panic" android:roundIcon="@mipmap/wm_icon_panic" android:label="MAX" android:taskAffinity="one.me.application" android:name="com.justmax.app.LauncherAliasPanic" android:targetActivity="one.me.android.MainActivity">
+        <activity-alias android:enabled="false" android:exported="true" android:icon="@mipmap/wm_icon_panic" android:roundIcon="@mipmap/wm_icon_panic" android:label="MAX" android:taskAffinity="com.justmax.app" android:name="com.justmax.app.LauncherAliasPanic" android:targetActivity="one.me.android.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
