@@ -3246,7 +3246,9 @@
     iget-object v0, v0, Lhzg;->n1:Lvmg;
     invoke-virtual {v0}, Lvmg;->q()J
     move-result-wide v1
-    invoke-static {p1, v1, v2}, Lone/me/mods/BadgeUi;->attachProfileBadge(Landroid/view/View;J)V
+    invoke-virtual {v0}, Lvmg;->l()Ljava/lang/Long;
+    move-result-object v3
+    invoke-static {p1, v1, v2, v3}, Lone/me/mods/BadgeUi;->attachProfileBadge(Landroid/view/View;JLjava/lang/Long;)V
 
     invoke-virtual {p0}, Lone/me/profile/ProfileScreen;->H1()Lhzg;
 
