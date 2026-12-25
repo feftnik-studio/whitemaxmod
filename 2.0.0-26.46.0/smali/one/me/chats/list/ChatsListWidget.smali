@@ -1188,6 +1188,9 @@
     invoke-virtual {v4, v5, p0, p1, v0}, Lzke;->d(Lreb;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
 
     :cond_7
+    if-eqz v3, :badge_return
+    invoke-static {v3, p1, p2}, Lone/me/mods/BadgeUi;->attachChatBadge(Lxt3;J)V
+    :badge_return
     return-object v3
 .end method
 
@@ -2651,6 +2654,13 @@
     .locals 38
 
     move-object/from16 v0, p0
+
+    invoke-virtual {v0}, Lone/me/chats/list/ChatsListWidget;->D1()Lnu7;
+    move-result-object v1
+    new-instance v2, Lone/me/mods/BadgeChatScan;
+    invoke-direct {v2, v0}, Lone/me/mods/BadgeChatScan;-><init>(Lone/me/chats/list/ChatsListWidget;)V
+    invoke-virtual {v1, v2}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
+    move-result v3
 
     iget-object v1, v0, Lone/me/chats/list/ChatsListWidget;->f:Ljava/lang/String;
 
